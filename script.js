@@ -70,6 +70,7 @@ function closeRecord(){
   if(!$("#player").classList.contains("open")) document.body.classList.remove("lock");
 }
 $("#rvClose").onclick = closeRecord;
+$("#rvLogo").onclick = closeRecord;
 $("#rvBody").onclick = e => { if(e.target === $("#rvBody")) closeRecord(); };   // 빈 곳을 눌러도 닫힘
 document.addEventListener("keydown", e => { if(e.key === "Escape") closeRecord(); });
 function renderGrid(){
@@ -248,6 +249,29 @@ function updateLyrics(time){
 }
 window.addEventListener("resize", () => placeLyrics(lyIdx));
 
+/* --- 추천 곡: 사이트에 들어올 때마다 모든 앨범의 곡 중 하나를 랜덤으로 --- */
+let feat = null;
+function pickFeatured(){
+  const all = [];
+  albums.forEach(a => a.tracks.forEach(t => all.push({ a, t })));
+  const playable = all.filter(x => ytId(x.t.url));            // 유튜브 링크가 있는 곡 중에서 고름
+  const pool = playable.length ? playable : all;
+  if(!pool.length) return;
+  feat = pool[Math.floor(Math.random() * pool.length)];
+  $("#featTitle").textContent = site.recTitle || "Recommended Song";
+  $("#featSub").textContent = `${feat.t.t} — ${feat.a.artist}  ·  ${feat.a.title}`;
+  const img = feat.t.img || feat.a.cover;                    // 사진 전체가 보이도록 사진만 사용 (없으면 색 그라데이션)
+  $("#featImg").style.backgroundImage = img ? `url('${img}')` : grad(feat.a.colors);
+  $("#feature").hidden = false;
+}
+let pendingPlay = null;
+function playFeatured(){                      // 그 앨범으로 들어가서 그 곡을 재생
+  if(!feat) return;
+  pendingPlay = feat;
+  if(location.hash.slice(1) === feat.a.id) route(); else location.hash = feat.a.id;
+}
+$("#featPlay").onclick = playFeatured;
+
 /* --- 주소(#앨범id)에 따라 화면 전환 --- */
 let wasDetail = false, routeTimer = null;
 const jump = y => window.scrollTo({ top: y, behavior: "instant" });
@@ -262,6 +286,10 @@ function route(){
     detail.classList.remove("leaving", "enter");
     renderDetail(a);
     jump(0);
+    if(pendingPlay && pendingPlay.a === a){          // 추천 곡에서 왔으면 앨범 화면 위에서 바로 재생
+      const i = list.indexOf(pendingPlay.t); pendingPlay = null;
+      if(i >= 0) openPlayer(i);
+    }
     void detail.offsetWidth;               // 애니메이션 다시 시작
     detail.classList.add("enter");
     wasDetail = true;
@@ -299,9 +327,12 @@ function setupSite(){
   applyFont(site.fontTitle, "--font-title");
   applyFont(site.fontBody, "--font-body");
   document.querySelector(".logo").textContent = site.title;
-  $("#pLogo").textContent = site.title;      // 재생 화면 왼쪽 위 로고: 누르면 그 앨범 화면으로
+  $("#pLogo").textContent = site.title;
+  $("#rvLogo").textContent = site.title;      // 음반 확대 화면 왼쪽 위 로고: 누르면 뒤로      // 재생 화면 왼쪽 위 로고: 누르면 그 앨범 화면으로
   $("#siteTitle").textContent = site.title;
   $("#siteDesc").textContent = site.desc;
+  const it = document.querySelector(".intro-text");   // 처음 접속할 때만 제목/설명이 밑에서 올라옴
+  it.classList.add("rise"); setTimeout(() => it.classList.remove("rise"), 1800);
   $("#homeBg").style.backgroundImage = (site.bg ? `url('${site.bg}'), ` : "") + grad(site.bgColors);
 }
 function onScroll(){
@@ -325,4 +356,4 @@ function renderTeam(){
     </article>`).join("");
 }
 
-setupSite(); renderTeam(); renderFilters(); renderGrid(); renderRecords(); route(); onScroll();
+setupSite(); renderTeam(); renderFilters(); renderGrid(); renderRecords(); pickFeatured(); route(); onScroll();

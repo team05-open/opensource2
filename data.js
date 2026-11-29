@@ -23,7 +23,7 @@
 /* ===== 사이트 첫 화면 설정 ===== */
 const site = {
   title: "just",                                   // 첫 화면에 크게 나오는 제목
-  desc:  "설명글 추가 1\n설명글 추가 2",   // 제목 밑 작은 설명 (\n = 줄바꿈)
+  desc:  "Just to listen \nwe gathered albums and songs.",   // 제목 밑 작은 설명 (\n = 줄바꿈)
   bg:    "",                                       // 배경 사진 경로 (예: "images/main.jpg"). 비우면 아래 색 그라데이션
   bgColors: ["#1b2a49", "#6a3df0"],
 
