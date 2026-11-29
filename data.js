@@ -52,7 +52,7 @@ const albums = [
       { t:"Last Exit",   l:"3:25", url:"", img:"" }
     ] },
   { id:"Thriller", title:"Thriller", artist:"Michael Jackson", year:1982, genre:"Pop, Rock, Post-disco, R&B, Punk",
-    cover:"", colors:["#0f3d2e","#d96f8a"],
+    cover:"image/michaeljackson.png", colors:["#0f3d2e","#d96f8a"],
     desc:"음반 설명글을 입력하세요",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
     tracks:[
       { t:"Slow Bloom",  l:"5:02", main:true, url:"" },
