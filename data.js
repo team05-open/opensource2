@@ -55,9 +55,9 @@ const albums = [
     cover:"image/michaeljackson.webp", colors:["#0f3d2e","#d96f8a"],
     desc:"Thriller는 1982년 발매된 마이클 잭슨의 대표 앨범으로, 대중음악사의 역사를 바꾼 기념비적인 명반이다. \n프로듀서 퀸시 존스와의 협업 아래 팝, 록, 펑크, R&B의 경계를 허물며 완성도 높은 사운드를 구현했다. \n강렬한 기타 리프가 돋보이는 'Beat It', 독보적인 베이스 라인의 'Billie Jean', 영화적 서사를 담은 타이틀곡 'Thriller' 등 전 트랙이 뛰어난 음악적 완성도를 자랑한다.",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
     tracks:[
-      { t:"Slow Bloom",  l:"5:02", main:true, url:"" },
-      { t:"Petals",      l:"4:48", url:"" },
-      { t:"Morning Dew", l:"6:15", url:"" }
+      { t:"Thriller",    l:"3:21", main:true, url:"https://www.youtube.com/watch?v=4V90AmXnguw" },
+      { t:"Beat It",     l:"4:48", url:"" },
+      { t:"Billie Jean", l:"6:15", url:"" }
     ] },
   { id:"paper-sun", title:"Paper Sun", artist:"아티스트 C", year:2022, genre:"Indie",
     cover:"", colors:["#f2b134","#7a2e1d"],
