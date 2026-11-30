@@ -14,6 +14,11 @@ const ytId = u => { const m = (u||"").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)
 
 /* --- 목록 + 장르 필터 --- */
 let tab = "곡", tabTimer = null;
+// 목록 화면으로 돌아올 때의 스크롤 위치: 추천 곡이 있으면 추천 곡부터 보이게, 없으면 앨범 목록부터
+const listTop = () => {
+  const f = $("#feature"), el = f.hidden ? $("#panes") : f;
+  return el.getBoundingClientRect().top + window.scrollY - (f.hidden ? 70 : 0);
+};
 function renderFilters(){
   $("#filters").innerHTML = ["곡","음반"].map(g =>
     `<button class="${g===tab?'on':''}" data-g="${g}">${g}</button>`).join("");
@@ -39,8 +44,11 @@ function setTab(next){
   inP.classList.remove("off-left", "off-right");                      // -> 제자리로
   outP.classList.add(toRec ? "off-right" : "off-left");               // 나가는 쪽 옆으로 이동
   tab = next; renderFilters();
-  const y = $("#panes").getBoundingClientRect().top + window.scrollY - 70;
-  if(window.scrollY < y - 10) window.scrollTo({ top: y, behavior: "smooth" });   // 첫 화면에서 눌렀으면 목록 위치로
+  if(next === "곡") window.scrollTo({ top: listTop(), behavior: "smooth" });      // 음반 -> 곡: 추천 곡부터 앨범까지 보이게 위로
+  else {
+    const y = $("#panes").getBoundingClientRect().top + window.scrollY - 70;
+    if(window.scrollY < y - 10) window.scrollTo({ top: y, behavior: "smooth" });   // 첫 화면에서 눌렀으면 목록 위치로
+  }
   const wait = toRec ? REC_WAIT : WAIT, step = toRec ? REC_STEP : STEP;
   const total = wait + Math.min(albums.length - 1, 10) * step + DUR + 100;        // 맨 마지막 것이 다 움직일 때까지
   tabTimer = setTimeout(() => {
@@ -260,7 +268,7 @@ function route(){
       detail.hidden = true; detail.classList.remove("leaving");
       home.hidden = false; $("#filters").hidden = false;
       home.classList.remove("fadein"); void home.offsetWidth; home.classList.add("fadein");
-      jump($("#panes").getBoundingClientRect().top + window.scrollY - 70);   // 앨범 목록 위치로
+      jump(listTop());   // 앨범에서 나오면(로고 / ← 목록): 추천 곡부터 보이게
       wasDetail = false;
       onScroll();
     }, 350);
