@@ -51,6 +51,8 @@ const albums = [
       { t:"Painkiller", artist:"Ruel", l:"3:33", main:true, url:"https://www.youtube.com/watch?v=3YHGEuefsbI&list=PLT1VpimKCSOBqEP4ibGwRqpfoGN3g502T&index=3", img:"image/painkiller.png" },
       { t:"Talk2Me", artist:"Jackson Laird", l:"3:08", url:"https://www.youtube.com/watch?v=qf5ZPiE8Frs", img:"image/talk2me.png" },
       { t:"Microdose", artist:"Jackson Laird",  l:"2:46", url:"https://www.youtube.com/watch?v=UKdnMvTsiUU", img:"image/Microdose.png" }
+      { t:"Beautiful Things", artist:"Benson Boone",  l:"3:12", url:"https://www.youtube.com/watch?v=Oa_RSwwpPaA", url:"image/Beautiful Things.png" },
+      { t:"Slow It Down", artist:"Benson Boone", l:"3:03", url:"https://www.youtube.com/watch?v=f4Y3b7un4LE" },
     ] },
   { id:"Thriller", title:"Thriller", artist:"Michael Jackson", year:1982, genre:"Pop, Rock, Post-disco, R&B, Punk",
     cover:"image/michaeljackson.webp", colors:["#0f3d2e","#d96f8a"],
