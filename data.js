@@ -57,12 +57,12 @@ const albums = [
     tracks:[
       { t:"Wanna Be Startin' Somethin'",           l:"6:03", url:"https://www.youtube.com/watch?v=8KWf_-ofYgI&t=1s" },
       { t:"Baby Be Mine",                          l:"4:21", url:"https://www.youtube.com/watch?v=COSMzAASQj4" },
-      { t:"The Girl Is Mine (with Paul McCartney", l:"3:42", url:"https://www.youtube.com/watch?v=SX5vM6F57_E" },
+      { t:"The Girl Is Mine (with Paul McCartney)", l:"3:42", url:"https://www.youtube.com/watch?v=SX5vM6F57_E" },
       { t:"Thriller",                              l:"5:57", main:true, url:"https://www.youtube.com/watch?v=BIBpeA1szPM" },
       { t:"Beat It",                               l:"4:58", url:"https://www.youtube.com/watch?v=oRdxUFDoQe0" },
       { t:"Billie Jean",                           l:"4:55", url:"https://www.youtube.com/watch?v=Zi_XLOBDo_Y" },
       { t:"Human Nature",                          l:"4:06", url:"https://www.youtube.com/watch?v=oqLpko9Gprs&t=1s" },
-      { t:"P.Y.T. (Pretty Young Thing",            l:"3:59", url:"https://www.youtube.com/watch?v=y32ejtuxSjM" },
+      { t:"P.Y.T. (Pretty Young Thing)",            l:"3:59", url:"https://www.youtube.com/watch?v=y32ejtuxSjM" },
       { t:"The Lady In My Life",                   l:"5:00", url:"https://www.youtube.com/watch?v=Eqcw7tLnrd8" }
     ] },  
   { id:"paper-sun", title:"Paper Sun", artist:"아티스트 C", year:2022, genre:"Indie",
