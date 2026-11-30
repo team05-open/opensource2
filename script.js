@@ -19,6 +19,7 @@ function renderFilters(){
    (음반으로 갈 때: 앨범은 오른쪽으로 나가고 음반은 왼쪽에서 펼쳐짐 / 돌아올 땐 반대)
    들어오는 쪽이 조금 늦게(WAIT) 시작해서 서로 겹치지 않음 */
 const STEP = 45, DUR = 600, WAIT = 420;   // style.css 의 --step / --dur / --wait 와 같은 값(ms)
+const REC_STEP = 32, REC_WAIT = 520;     // 음반 탭으로 갈 때: 큰 제목이 먼저 올라오고(REC_WAIT ms 뒤) 음반이 더 촘촘하게 쫘라락 (style.css .records 와 같은 값)
 function setTab(next){
   if(next === tab) return;
   const grid = $("#grid"), rec = $("#records"), panes = $("#panes"), toRec = next === "음반";
@@ -36,7 +37,8 @@ function setTab(next){
   tab = next; renderFilters();
   const y = $("#panes").getBoundingClientRect().top + window.scrollY - 70;
   if(window.scrollY < y - 10) window.scrollTo({ top: y, behavior: "smooth" });   // 첫 화면에서 눌렀으면 목록 위치로
-  const total = WAIT + Math.min(albums.length - 1, 10) * STEP + DUR + 100;      // 맨 마지막 것이 다 움직일 때까지
+  const wait = toRec ? REC_WAIT : WAIT, step = toRec ? REC_STEP : STEP;
+  const total = wait + Math.min(albums.length - 1, 10) * step + DUR + 100;        // 맨 마지막 것이 다 움직일 때까지
   tabTimer = setTimeout(() => {
     outP.hidden = true; outP.classList.remove("off-left", "off-right");
     inP.classList.remove("entering");
@@ -47,13 +49,13 @@ function setTab(next){
 /* 음반 보기: LP 모양 + 누르면 오른쪽에 설명글 (곡 재생 없음) */
 function renderRecords(){
   $("#recList").innerHTML = albums.map((a, i) => `
-    <button class="rec" data-id="${a.id}" aria-label="${a.title}" style="--i:${Math.min(i, 10)}">
+    <button class="rec" data-id="${a.id}" aria-label="${a.title}" style="--i:${Math.min(i, 10)};--z:${albums.length - i}">
       <div class="disc"><div class="disc-spin"><div class="disc-label" style="background-image:${bgOf(a)}"></div></div></div>
       <h3>${a.title}</h3><p>${a.artist}</p>
     </button>`).join("");
-  $("#recList").querySelectorAll(".rec").forEach(b => b.onclick = () => selectRecord(b.dataset.id));
+  $("#recList").querySelectorAll(".rec").forEach(b => b.onclick = () => selectRecord(b.dataset.id, b));
 }
-function selectRecord(id){
+function selectRecord(id, srcEl){
   const a = albums.find(x => x.id === id);
   const bg = bgOf(a);
   $("#rvBg").style.backgroundImage = bg;                 // 뒷배경: 흐릿하게
@@ -61,6 +63,17 @@ function selectRecord(id){
   $("#rvTitle").textContent = a.title;
   $("#rvMeta").textContent = `${a.artist} · ${a.year} · ${a.genre}`;
   $("#rvDesc").textContent = a.desc || "";  // 설명글: 오른쪽
+  // 누른 음반 자리에서 커지면서 나오게 (눌린 음반 위치 -> 큰 음반 위치)
+  const rd = document.querySelector(".rv-disc"), small = srcEl && srcEl.querySelector(".disc");
+  if(small && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+    const from = small.getBoundingClientRect();
+    rd.style.transition = "none"; rd.style.transform = "none"; rd.style.opacity = "1";
+    const to = rd.getBoundingClientRect();
+    rd.style.transform = `translate(${from.left + from.width/2 - (to.left + to.width/2)}px,${from.top + from.height/2 - (to.top + to.height/2)}px) scale(${from.width / to.width})`;
+    void rd.offsetWidth;
+    rd.style.transition = "transform .75s cubic-bezier(.2,.7,.2,1), opacity .3s ease";
+    rd.style.transform = "none";
+  }
   $("#recView").classList.add("open");
   document.body.classList.add("lock");
   $("#rvClose").focus({ preventScroll:true });
@@ -330,6 +343,7 @@ function setupSite(){
   $("#pLogo").textContent = site.title;
   $("#rvLogo").textContent = site.title;      // 음반 확대 화면 왼쪽 위 로고: 누르면 뒤로      // 재생 화면 왼쪽 위 로고: 누르면 그 앨범 화면으로
   $("#siteTitle").textContent = site.title;
+  $("#recordsTitle").textContent = site.recordsTitle || "Records";   // 음반 탭 큰 제목
   $("#siteDesc").textContent = site.desc;
   const it = document.querySelector(".intro-text");   // 처음 접속할 때만 제목/설명이 밑에서 올라옴
   it.classList.add("rise"); setTimeout(() => it.classList.remove("rise"), 1800);

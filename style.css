@@ -305,3 +305,34 @@ body.tabmoving .top{backdrop-filter:none}
 .rv-logo{position:fixed;top:16px;left:24px;z-index:2;background:none;border:0;color:#fff;cursor:pointer;
   font-family:var(--font-title,var(--font-body,var(--font)));font-weight:700;font-size:1.1rem;letter-spacing:.02em;line-height:1.5;padding:0}
 .rv-logo:hover{opacity:.75}
+
+
+/* ===== 음반 보기: 책꽂이에 꽂힌 것처럼 살짝 겹침 + 마우스를 올리면 오른쪽으로 꺼내짐 ===== */
+.rec-list{--d:clamp(160px,23vw,340px);--overlap:.48;display:flex;flex-wrap:wrap;gap:72px 0;padding-top:8px;padding-right:calc(var(--d)*var(--overlap))}
+.rec{position:relative;z-index:var(--z,1);flex:none;width:var(--d);margin-right:calc(var(--d)*var(--overlap)*-1);text-align:left}
+.rec .disc{box-shadow:14px 0 30px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+/* 올려둔 음반: 맨 앞으로 나오며 오른쪽으로 쑥 꺼내지고 돌기 시작 */
+.rec:hover,.rec:focus-visible{z-index:var(--z,1)}   /* 순서는 그대로: 왼쪽 음반 뒤에서 나오고, 오른쪽 음반 위로 미끄러짐 */
+.rec:hover .disc,.rec:focus-visible .disc{transform:translateX(calc(var(--d)*.34))}
+.rec h3,.rec p{width:calc(var(--d)*(1 - var(--overlap)));overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  margin-left:calc(var(--d)*var(--overlap));padding-left:6px;transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s ease,color .3s}
+.rec:hover h3{color:#fff}
+
+/* ===== 음반 탭: 큰 제목 + 음반 줄을 가운데로 ===== */
+/* 제목은 "just"와 같은 왼쪽 위치/크기 */
+.records-title{font-size:clamp(2.8rem,8vw,6.5rem);line-height:1.05;letter-spacing:-.02em;
+  margin:24px 0 48px calc(clamp(24px,14vw,240px) - 24px);
+  font-family:var(--font-title,var(--font-body,var(--font)))}
+/* 음반 줄을 화면 가로 가운데로 (오른쪽이 비어 보이지 않게) */
+.rec-list{justify-content:center}
+
+/* ===== 음반 탭 전환 타이밍 ===== */
+/* 음반 탭으로 들어올 때: 큰 제목이 밑에서 올라온 뒤(--wait) 음반이 촘촘하게(--step) 쫘라락. 값은 script.js 의 REC_WAIT / REC_STEP 과 같게 */
+.records{--wait:520ms;--step:32ms}
+.records-title{transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .5s ease}
+.pane.entering .records-title{transition-delay:260ms}
+/* 음반 탭에서 나갈 때: 제목은 바로(0.26초) 아래로 내려가며 사라짐 */
+.pane.off-left .records-title,.pane.off-right .records-title{opacity:0;transform:translateY(56px);
+  transition-duration:.26s,.2s;transition-delay:0s}
+.panes.moving .records-title{will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){ .records-title{transition:none} }
