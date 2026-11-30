@@ -336,3 +336,6 @@ body.tabmoving .top{backdrop-filter:none}
   transition-duration:.26s,.2s;transition-delay:0s}
 .panes.moving .records-title{will-change:transform,opacity}
 @media (prefers-reduced-motion:reduce){ .records-title{transition:none} }
+
+/* 곡 제목 옆 아티스트 (곡별 artist 가 있으면 그 이름, 없으면 앨범 공통 아티스트) */
+.tracks .t-artist{margin-left:10px;color:var(--sub);font-size:.8rem}

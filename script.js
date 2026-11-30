@@ -4,6 +4,10 @@ const grad = c => `linear-gradient(135deg, ${c[0]}, ${c[1]})`;
 // 사진이 없거나 경로가 틀려도 색 그라데이션이 대신 보이도록 겹쳐서 지정
 const bgOf = a => (a.cover ? `url('${a.cover}'), ` : "") + grad(a.colors);
 const trackBg = (t, a) => t.img ? `url('${t.img}'), ${bgOf(a)}` : bgOf(a);
+// 곡에 artist 가 있으면 그것, 없으면 앨범 공통 artist
+const artistOf = (t, a) => t.artist || a.artist;
+// 주소창의 #앨범id (공백/한글이 들어 있어도 읽히게 디코딩)
+const hashId = () => { const h = location.hash.slice(1); try{ return decodeURIComponent(h); }catch(e){ return h; } };
 // Spotify 검색 주소 (곡 제목 + 아티스트로 자동 검색)
 const spSearch = (q, type) => `https://open.spotify.com/search/${encodeURIComponent(q)}/${type}`;
 const ytId = u => { const m = (u||"").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : null; };
@@ -105,7 +109,7 @@ function renderDetail(a){
   list = [...a.tracks].sort((x,y) => (y.main?1:0) - (x.main?1:0)); // 대표곡 먼저
   $("#trackList").innerHTML = list.map((t,i) => `
     <li data-i="${i}" tabindex="0" role="button" class="${ytId(t.url)?'':'nolink'}">
-      <span class="play">▶</span><span class="name">${t.t}</span>
+      <span class="play">▶</span><span class="name">${t.t}<small class="t-artist">${artistOf(t, a)}</small></span>
       ${t.main?'<span class="badge">대표곡</span>':''}<span class="len">${t.l||""}</span></li>`).join("");
   $("#trackList").querySelectorAll("li").forEach(li => {
     li.onclick = () => openPlayer(+li.dataset.i);
@@ -165,8 +169,8 @@ function openPlayer(i){
   $("#pBg").style.backgroundImage = trackBg(t, cur);     // 뒷배경: 흐릿하게
   $("#pCover").style.backgroundImage = trackBg(t, cur);  // 가운데: 선명하게
   $("#pTitle").textContent = t.t;
-  $("#pArtist").textContent = cur.artist;
-  $("#pSpBtn").href = spSearch(`${t.t} ${cur.artist}`, "tracks");       // 이 곡: Spotify 곡 검색
+  $("#pArtist").textContent = artistOf(t, cur);
+  $("#pSpBtn").href = spSearch(`${t.t} ${artistOf(t, cur)}`, "tracks");       // 이 곡: Spotify 곡 검색
   setBar(0); $("#pCur").textContent = "0:00"; $("#pDur").textContent = t.l || "0:00";
   $("#pToggle").textContent = "▶";
   $("#player").classList.remove("playing");
@@ -272,7 +276,7 @@ function pickFeatured(){
   if(!pool.length) return;
   feat = pool[Math.floor(Math.random() * pool.length)];
   $("#featTitle").textContent = site.recTitle || "Recommended Song";
-  $("#featSub").textContent = `${feat.t.t} — ${feat.a.artist}  ·  ${feat.a.title}`;
+  $("#featSub").textContent = `${feat.t.t} — ${artistOf(feat.t, feat.a)}  ·  ${feat.a.title}`;
   const img = feat.t.img || feat.a.cover;                    // 사진 전체가 보이도록 사진만 사용 (없으면 색 그라데이션)
   $("#featImg").style.backgroundImage = img ? `url('${img}')` : grad(feat.a.colors);
   $("#feature").hidden = false;
@@ -281,7 +285,7 @@ let pendingPlay = null;
 function playFeatured(){                      // 그 앨범으로 들어가서 그 곡을 재생
   if(!feat) return;
   pendingPlay = feat;
-  if(location.hash.slice(1) === feat.a.id) route(); else location.hash = feat.a.id;
+  if(hashId() === feat.a.id) route(); else location.hash = feat.a.id;
 }
 $("#featPlay").onclick = playFeatured;
 
@@ -291,7 +295,7 @@ const jump = y => window.scrollTo({ top: y, behavior: "instant" });
 function route(){
   closePlayer(); closeRecord();
   clearTimeout(routeTimer);
-  const a = albums.find(x => x.id === location.hash.slice(1));
+  const a = albums.find(x => x.id === hashId());
   const detail = $("#detail"), home = $("#home");
 
   if(a){                                   // 앨범 들어가기: 아래에서 위로 올라오며 나타남

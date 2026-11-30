@@ -6,14 +6,15 @@
    {
      id:"영어-소문자-id",          // 앨범마다 달라야 함 (공백 대신 - 사용)
      title:"앨범 제목",
-     artist:"아티스트",
+     artist:"아티스트",              // ★ 앨범 공통 아티스트 (곡마다 따로 안 적은 곡은 전부 이 이름으로 곡 제목 옆에 표시됨)
      year:2024,
-     genre:"장르",                 // 같은 장르끼리 위쪽 버튼으로 묶임
+     genre:"장르",                 // 앨범 화면 / 음반 설명 위에 글자로만 표시됨
      cover:"images/앨범사진.jpg", 컬러는 앨범 표지 없을때 표시되는거   // 앨범 대표 사진. 비우면 아래 colors 색 그라데이션
      colors:["#222222","#888888"],
      desc:"음반 설명글",                 // ★ 음반 설명글: 음반 탭에서 LP판을 누르면 오른쪽에 뜸. 줄바꿈은 \n
      tracks:[
        { t:"곡 제목", l:"3:42", main:true,       // main:true → 대표곡 (맨 위 + 배지)
+         artist:"이 곡만 다른 아티스트",           // (선택) 곡마다 따로 넣기. 안 쓰면 위의 앨범 아티스트가 자동으로 쓰임
          url:"https://youtu.be/영상ID",           // 유튜브 링크 (비우면 재생 불가)
          img:"images/곡사진.jpg" },               // 곡 사진 (비우면 앨범 사진 사용)
        { t:"다른 곡", l:"4:10", url:"https://youtu.be/영상ID" }
@@ -43,11 +44,11 @@ const site = {
    예) desc:"2024년에 발매된 앨범.\n밤 드라이브에 어울리는 곡들이 담겨 있음.",
    (앨범 상세 화면에는 설명글이 나오지 않음 - 음반 탭 전용) */
 const albums = [
-  { id:"Frequency PoP", title:"Frequency PoP", artist:"Ruel, Benson Boone, Jackson Laird", year:2019-2025, genre:"pop",
+  { id:"Frequency PoP", title:"Frequency PoP", artist:"Ruel, Benson Boone, Jackson Laird", year:"2019-2025", genre:"pop",
     cover:"image/ruel.png", colors:["#1b2a49","#6a3df0"],
     desc:"내가 자주 듣는 팝송리스트",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
     tracks:[
-      { t:"Painkiller", l:"3:33", main:true, url:"https://www.youtube.com/watch?v=3YHGEuefsbI&list=PLT1VpimKCSOBqEP4ibGwRqpfoGN3g502T&index=3", img:"image/painkiller.png" },
+      { t:"Painkiller", artist:"Ruel", l:"3:33", main:true, url:"https://www.youtube.com/watch?v=3YHGEuefsbI&list=PLT1VpimKCSOBqEP4ibGwRqpfoGN3g502T&index=3", img:"image/painkiller.png" },
       { t:"Talk2Me",   l:"4:10", url:"", img:"" },
       { t:"Last Exit",   l:"3:25", url:"", img:"" }
     ] },
