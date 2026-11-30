@@ -159,7 +159,6 @@ function tick(){
   const d = yt.getDuration() || 0, c = yt.getCurrentTime() || 0;
   $("#pCur").textContent = fmt(c); $("#pDur").textContent = fmt(d);
   setBar(d ? c/d*1000 : 0);
-  updateLyrics(c);
 }
 function setBar(v){ $("#pBar").value = v; $("#pBar").style.setProperty("--p", (v/10) + "%"); }
 
@@ -174,10 +173,7 @@ function openPlayer(i){
   setBar(0); $("#pCur").textContent = "0:00"; $("#pDur").textContent = t.l || "0:00";
   $("#pToggle").textContent = "▶";
   $("#player").classList.remove("playing");
-  try{                                                   // 원반/가사에 문제가 생겨도 음악 재생은 계속되게
-    $("#pDiscLabel").style.backgroundImage = trackBg(t, cur);   // 원반 가운데 라벨
-    setLyrics(t);
-  }catch(err){ console.error(err); }
+  $("#pDiscLabel").style.backgroundImage = trackBg(t, cur);   // 원반 가운데 라벨
   $("#player").classList.add("open");
   document.body.classList.add("lock");
   if(id){
@@ -206,65 +202,11 @@ $("#pToggle").onclick = () => {
   yt.getPlayerState() === 1 ? yt.pauseVideo() : yt.playVideo();
 };
 $("#pBar").addEventListener("input", e => { dragging = true; setBar(+e.target.value);
-  if(yt && yt.getDuration){ const tt = yt.getDuration() * e.target.value / 1000; $("#pCur").textContent = fmt(tt); updateLyrics(tt); } });
+  if(yt && yt.getDuration){ const tt = yt.getDuration() * e.target.value / 1000; $("#pCur").textContent = fmt(tt); } });
 $("#pBar").addEventListener("change", e => { dragging = false;
-  if(yt && yt.seekTo){ const tt = yt.getDuration() * e.target.value / 1000; yt.seekTo(tt, true); updateLyrics(tt); } });
+  if(yt && yt.seekTo){ const tt = yt.getDuration() * e.target.value / 1000; yt.seekTo(tt, true); } });
 document.addEventListener("keydown", e => { if(e.key==="Escape") closePlayer(); });
 
-
-/* --- 가사 (싱크) --- */
-let curLines = [], lyIdx = -2, lyOff = 0;
-const esc = x => x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-
-// "[00:12.50] 가사" 형식(LRC)을 [{t:시간(초), text}] 로 바꿈. 시간이 하나도 없으면 그냥 텍스트로 보여줌
-function parseLRC(src){
-  const timed = [], plain = [];
-  src.split(/\r?\n/).forEach(raw => {
-    const line = raw.trim();
-    if(!line || /^\[(ar|ti|al|by|offset|length|re|ve):/i.test(line)) return;
-    const stamps = [...line.matchAll(/\[(\d+):(\d+(?:[.:]\d+)?)\]/g)];
-    const text = line.replace(/\[[^\]]*\]/g, "").trim();
-    if(stamps.length) stamps.forEach(m => timed.push({ t: +m[1]*60 + parseFloat(m[2].replace(":", ".")), text }));
-    else plain.push({ t: null, text: line });
-  });
-  return timed.length ? timed.sort((a,b) => a.t - b.t) : plain;
-}
-function setLyrics(t){
-  curLines = parseLRC(t.lyrics || "");
-  lyOff = t.lyricOffset || 0;
-  lyIdx = -2;
-  const box = $("#pLyrics"), el = $("#pLines");
-  el.style.transform = "";
-  if(!curLines.length){
-    box.classList.add("plain");
-    el.innerHTML = `<p class="ly-empty">가사가 없어요</p>`;
-    return;
-  }
-  box.classList.toggle("plain", curLines[0].t === null);
-  el.innerHTML = curLines.map((l,i) => `<p class="ly" data-i="${i}">${esc(l.text) || "♪"}</p>`).join("");
-  el.querySelectorAll(".ly").forEach(p => p.onclick = () => {      // 가사를 누르면 그 부분으로 이동
-    const l = curLines[+p.dataset.i];
-    if(l.t !== null && yt && yt.seekTo){ yt.seekTo(Math.max(0, l.t - lyOff), true); updateLyrics(l.t - lyOff); }
-  });
-  placeLyrics(0);
-}
-function placeLyrics(i){
-  const box = $("#pLyrics"), el = $("#pLines"), line = el.children[Math.max(i, 0)];
-  if(!line || box.classList.contains("plain")) return;
-  el.style.transform = `translateY(${box.clientHeight/2 - (line.offsetTop + line.offsetHeight/2)}px)`;
-}
-function updateLyrics(time){
-  if(!curLines.length || curLines[0].t === null) return;
-  const t = time + lyOff;
-  let idx = -1;
-  for(let i = 0; i < curLines.length; i++){ if(curLines[i].t <= t) idx = i; else break; }
-  if(idx === lyIdx) return;
-  lyIdx = idx;
-  const kids = $("#pLines").children;
-  for(let i = 0; i < kids.length; i++) kids[i].classList.toggle("active", i === idx);
-  placeLyrics(idx);                                    // 한 줄 끝날 때마다 한 줄씩 위로
-}
-window.addEventListener("resize", () => placeLyrics(lyIdx));
 
 /* --- 추천 곡: 사이트에 들어올 때마다 모든 앨범의 곡 중 하나를 랜덤으로 --- */
 let feat = null;

@@ -149,14 +149,16 @@ body{font-family:var(--font-body,var(--font))}
   #player,.p-body{transition:none}
 }
 
-/* ===== 재생 화면: 원반 + 가사 배치 ===== */
+/* ===== 재생 화면: 가운데 정렬 (사진 + 원반 / 제목 / 아티스트 / 버튼 / 재생바) ===== */
 #player{display:flex}
-.p-body{display:grid;grid-template-columns:auto minmax(280px,380px);gap:0 clamp(28px,5vw,72px);
-  align-items:center;justify-content:center;width:min(1040px,100%);margin:auto;text-align:center}
-.p-left{--s:clamp(190px,22vw,300px);width:calc(var(--s)*1.62);display:flex;flex-direction:column;align-items:center;gap:14px}
+.p-body{display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(640px,100%);margin:auto;text-align:center}
+.p-left{--s:clamp(210px,28vw,320px);width:calc(var(--s)*1.62);display:flex;flex-direction:column;align-items:center;gap:12px}
+.p-left h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.25;margin-top:18px}
+.p-left #pArtist{font-size:1rem;margin-top:-4px}
+.p-left .sp-btn{margin-top:6px}
 .p-stage{position:relative;width:100%;height:var(--s)}
 .p-cover{position:absolute;left:0;top:0;width:var(--s);height:var(--s);z-index:2}
-.p-ctrl{width:100%}
+.p-ctrl{width:min(440px,100%);margin-top:14px}
 
 /* 원반 (사진 뒤에서 오른쪽으로 빠져나와 재생 중에 돌아감) */
 .p-disc{position:absolute;top:0;left:calc(var(--s)*.62);width:var(--s);height:var(--s);z-index:1;
@@ -175,25 +177,10 @@ body{font-family:var(--font-body,var(--font))}
   border-radius:50%;background:#0b0b0b}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* 가사: 지금 부르는 줄이 가운데에 오고, 한 줄 끝날 때마다 위로 올라감 */
-.p-lyrics{position:relative;overflow:hidden;height:min(62vh,440px);text-align:left;
-  -webkit-mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);
-  mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
-.p-lines{position:absolute;left:0;right:0;top:0;padding-right:10px;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
-.ly{padding:9px 0;font-size:1.15rem;line-height:1.45;color:rgba(255,255,255,.3);cursor:pointer;
-  transform-origin:left center;transition:color .4s ease,transform .4s ease}
-.ly.active{color:#fff;transform:scale(1.1)}
-.p-lyrics.plain{overflow-y:auto;-webkit-mask-image:none;mask-image:none}
-.p-lyrics.plain .p-lines{position:static;transform:none!important}
-.p-lyrics.plain .ly{color:rgba(255,255,255,.75);cursor:default}
-.ly-empty{color:rgba(255,255,255,.4);font-size:.9rem;padding:40px 0}
-
 @media (max-width:860px){
-  .p-body{grid-template-columns:1fr;row-gap:20px}
-  .p-left{--s:min(44vw,190px)}
-  .p-lyrics{height:210px}
+  .p-left{--s:min(46vw,200px)}
 }
-@media (prefers-reduced-motion:reduce){ .p-disc-spin{animation:none} .p-disc{transition:none} .p-lines{transition:none} }
+@media (prefers-reduced-motion:reduce){ .p-disc-spin{animation:none} .p-disc{transition:none} }
 
 /* 재생 화면 왼쪽 위 로고 (누르면 재생 화면만 닫혀서 앨범 화면으로) */
 .p-logo{position:fixed;top:16px;left:24px;z-index:2;background:none;border:0;color:#fff;cursor:pointer;
