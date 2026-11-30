@@ -45,12 +45,12 @@ const site = {
    (앨범 상세 화면에는 설명글이 나오지 않음 - 음반 탭 전용) */
 const albums = [
   { id:"Frequency PoP", title:"Frequency PoP", artist:"Ruel, Benson Boone, Jackson Laird", year:"2019-2025", genre:"pop",
-    cover:"image/ruel.png", colors:["#1b2a49","#6a3df0"],
+    cover:"image/playlist.png", colors:["#1b2a49","#6a3df0"],
     desc:"내가 자주 듣는 팝송리스트",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
     tracks:[
       { t:"Painkiller", artist:"Ruel", l:"3:33", main:true, url:"https://www.youtube.com/watch?v=3YHGEuefsbI&list=PLT1VpimKCSOBqEP4ibGwRqpfoGN3g502T&index=3", img:"image/painkiller.png" },
-      { t:"Talk2Me",   l:"4:10", url:"", img:"" },
-      { t:"Last Exit",   l:"3:25", url:"", img:"" }
+      { t:"Talk2Me", artist:"Jackson Laird", l:"3:08", url:"https://www.youtube.com/watch?v=qf5ZPiE8Frs", img:"image/talk2me.png" },
+      { t:"Microdose", artist:"Jackson Laird",  l:"2:46", url:"https://www.youtube.com/watch?v=UKdnMvTsiUU", img:"image/Microdose.png" }
     ] },
   { id:"Thriller", title:"Thriller", artist:"Michael Jackson", year:1982, genre:"Pop, Rock, Post-disco, R&B, Punk",
     cover:"image/michaeljackson.webp", colors:["#0f3d2e","#d96f8a"],
