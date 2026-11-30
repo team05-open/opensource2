@@ -43,12 +43,12 @@ const site = {
    예) desc:"2024년에 발매된 앨범.\n밤 드라이브에 어울리는 곡들이 담겨 있음.",
    (앨범 상세 화면에는 설명글이 나오지 않음 - 음반 탭 전용) */
 const albums = [
-  { id:"ex-file", title:"ex file", artist:"Ruel", year:2024, genre:"pop",
+  { id:"Frequency PoP", title:"Frequency PoP", artist:"Ruel, Benson Boone, Jackson Laird", year:2019-2025, genre:"pop",
     cover:"image/ruel.png", colors:["#1b2a49","#6a3df0"],
-    desc:"음반 설명글을 입력하세요",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
+    desc:"내가 자주 듣는 팝송리스트",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
     tracks:[
-      { t:"Night Drive", l:"3:42", main:true, url:"https://www.youtube.com/watch?v=3YHGEuefsbI&list=PLT1VpimKCSOBqEP4ibGwRqpfoGN3g502T&index=3", img:"image/painkiller.png" },
-      { t:"Neon Rain",   l:"4:10", url:"", img:"" },
+      { t:"Painkiller", l:"3:33", main:true, url:"https://www.youtube.com/watch?v=3YHGEuefsbI&list=PLT1VpimKCSOBqEP4ibGwRqpfoGN3g502T&index=3", img:"image/painkiller.png" },
+      { t:"Talk2Me",   l:"4:10", url:"", img:"" },
       { t:"Last Exit",   l:"3:25", url:"", img:"" }
     ] },
   { id:"Thriller", title:"Thriller", artist:"Michael Jackson", year:1982, genre:"Pop, Rock, Post-disco, R&B, Punk",
