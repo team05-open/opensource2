@@ -55,10 +55,16 @@ const albums = [
     cover:"image/michaeljackson.webp", colors:["#0f3d2e","#d96f8a"],
     desc:"Thriller는 1982년 발매된 마이클 잭슨의 대표 앨범으로, 대중음악사의 역사를 바꾼 기념비적인 명반이다. \n프로듀서 퀸시 존스와의 협업 아래 팝, 록, 펑크, R&B의 경계를 허물며 완성도 높은 사운드를 구현했다. \n강렬한 기타 리프가 돋보이는 'Beat It', 독보적인 베이스 라인의 'Billie Jean', 영화적 서사를 담은 타이틀곡 'Thriller' 등 전 트랙이 뛰어난 음악적 완성도를 자랑한다.",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
     tracks:[
-      { t:"Thriller",    l:"5:57", main:true, url:"https://www.youtube.com/watch?v=BIBpeA1szPM" },
-      { t:"Beat It",     l:"4:58", url:"https://www.youtube.com/watch?v=oRdxUFDoQe0" },
-      { t:"Billie Jean", l:"4:55", url:"https://www.youtube.com/watch?v=Zi_XLOBDo_Y" }
-    ] },
+      { t:"Wanna Be Startin' Somethin'",           l:"6:03", url:"https://www.youtube.com/watch?v=8KWf_-ofYgI&t=1s" },
+      { t:"Baby Be Mine",                          l:"4:21", url:"https://www.youtube.com/watch?v=COSMzAASQj4" },
+      { t:"The Girl Is Mine (with Paul McCartney", l:"3:42", url:"https://www.youtube.com/watch?v=SX5vM6F57_E" },
+      { t:"Thriller",                              l:"5:57", main:true, url:"https://www.youtube.com/watch?v=BIBpeA1szPM" },
+      { t:"Beat It",                               l:"4:58", url:"https://www.youtube.com/watch?v=oRdxUFDoQe0" },
+      { t:"Billie Jean",                           l:"4:55", url:"https://www.youtube.com/watch?v=Zi_XLOBDo_Y" }
+      { t:"Human Nature",                          l:"4:06", url:"https://www.youtube.com/watch?v=oqLpko9Gprs&t=1s" }
+      { t:"P.Y.T. (Pretty Young Thing",            l:"3:59", url:"https://www.youtube.com/watch?v=y32ejtuxSjM" }
+      { t:"The Lady In My Life",                   l:"5:00", url:"https://www.youtube.com/watch?v=Eqcw7tLnrd8" }
+    ] },  
   { id:"paper-sun", title:"Paper Sun", artist:"아티스트 C", year:2022, genre:"Indie",
     cover:"", colors:["#f2b134","#7a2e1d"],
     desc:"음반 설명글을 입력하세요",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
