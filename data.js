@@ -69,13 +69,13 @@ const albums = [
       { t:"The Lady In My Life",                    l:"5:00", url:"https://www.youtube.com/watch?v=Eqcw7tLnrd8" }
     ] },  
   { id:"rosie", title:"rosie", artist:"로제", year:2024, genre:"Pop",
-    cover:"", colors:["#A90019","#A47752"],
+    cover:"image/rosie.webp", colors:["#A90019","#A47752"],
     desc:"rosie는 2024년 발매된 로제(ROSÉ)의 첫 번째 정규 솔로 앨범으로, 아티스트로서의 음악적 역량과 인간적인 내면을 깊이 있게 담아낸 작품이다. 로제가 직접 작사·작곡에 참여해 사랑과 이별, 상처와 혼란 등 솔직하고 개인적인 감정들을 섬세하게 표현했다. \n 브루노 마스와 함께한 'APT.'를 비롯해 'toxic till the end', 'number one girl' 등 팝을 기반으로 한 다채로운 트랙들이 수록되어 있으며, 특유의 감성적인 보컬과 진솔한 가사가 돋보인다.",
     tracks:[
-      { t:"number one girl",   l:"3:37", main:true, url:"https://youtu.be/pZ1NdE69VTs?si=qNjmGRlUJO58fNOF" },
+      { t:"number one girl",   l:"3:37", url:"https://youtu.be/pZ1NdE69VTs?si=qNjmGRlUJO58fNOF" },
       { t:"3am", l:"2:35", url:"https://youtu.be/OzdJFXyO8ts?si=g5C7BVZ5LIn0RmPZ" },
       { t:"two years", l:"2:48", url:"https://youtu.be/lktucPDH5IY?si=yL0TgOk6t1MaouuZ" },
-      { t:"toxic till the end", l:"2:37", url:"https://youtu.be/eA0lHNZ1KCA?si=A2V1o1IsDllNQ3TT" },
+      { t:"toxic till the end", l:"2:37", main:true, url:"https://youtu.be/eA0lHNZ1KCA?si=A2V1o1IsDllNQ3TT" },
       { t:"drinks or coffee", l:"2:14", url:"https://youtu.be/PFDO5OZO61Y?si=H_kTJzyKd4mbwSLX" },
       { t:"APT.", l:"2:50", url:"https://youtu.be/ekr2nIex040?si=H2FOeOxpMVSBW3tj" },
       { t:"gameboy", l:"2:47", url:"https://youtu.be/JwKOLJl5oRM?si=Ie0AUHZ4jHBImQci" },
