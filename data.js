@@ -68,13 +68,22 @@ const albums = [
       { t:"P.Y.T. (Pretty Young Thing)",            l:"3:59", url:"https://www.youtube.com/watch?v=y32ejtuxSjM" },
       { t:"The Lady In My Life",                    l:"5:00", url:"https://www.youtube.com/watch?v=Eqcw7tLnrd8" }
     ] },  
-  { id:"paper-sun", title:"Paper Sun", artist:"아티스트 C", year:2022, genre:"Indie",
-    cover:"", colors:["#f2b134","#7a2e1d"],
-    desc:"음반 설명글을 입력하세요",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
+  { id:"rosie", title:"rosie", artist:"로제", year:2024, genre:"Pop",
+    cover:"", colors:["#A90019","#A47752"],
+    desc:"rosie는 2024년 발매된 로제(ROSÉ)의 첫 번째 정규 솔로 앨범으로, 아티스트로서의 음악적 역량과 인간적인 내면을 깊이 있게 담아낸 작품이다. 로제가 직접 작사·작곡에 참여해 사랑과 이별, 상처와 혼란 등 솔직하고 개인적인 감정들을 섬세하게 표현했다. \n 브루노 마스와 함께한 'APT.'를 비롯해 'toxic till the end', 'number one girl' 등 팝을 기반으로 한 다채로운 트랙들이 수록되어 있으며, 특유의 감성적인 보컬과 진솔한 가사가 돋보인다.",
     tracks:[
-      { t:"Paper Sun",   l:"3:18", main:true, url:"" },
-      { t:"Porch Light", l:"2:57", url:"" },
-      { t:"Letters",     l:"3:40", url:"" }
+      { t:"number one girl",   l:"3:37", main:true, url:"https://youtu.be/pZ1NdE69VTs?si=qNjmGRlUJO58fNOF" },
+      { t:"3am", l:"2:35", url:"https://youtu.be/OzdJFXyO8ts?si=g5C7BVZ5LIn0RmPZ" },
+      { t:"two years", l:"2:48", url:"https://youtu.be/lktucPDH5IY?si=yL0TgOk6t1MaouuZ" },
+      { t:"toxic till the end", l:"2:37", url:"https://youtu.be/eA0lHNZ1KCA?si=A2V1o1IsDllNQ3TT" },
+      { t:"drinks or coffee", l:"2:14", url:"https://youtu.be/PFDO5OZO61Y?si=H_kTJzyKd4mbwSLX" },
+      { t:"APT.", l:"2:50", url:"https://youtu.be/ekr2nIex040?si=H2FOeOxpMVSBW3tj" },
+      { t:"gameboy", l:"2:47", url:"https://youtu.be/JwKOLJl5oRM?si=Ie0AUHZ4jHBImQci" },
+      { t:"stay a little longer", l:"4:07", url:"https://youtu.be/vHvOYQ0hbBA?si=liL1UKcKXYjDBm9T" },
+      { t:"not the same", l:"3:05", url:"https://youtu.be/IKqVcaVrMGs?si=1aomiIftragH8AzL" },
+      { t:"call it the end", l:"2:22", url:"https://youtu.be/nOo3a2tT1LQ?si=woXphlxrhlI-Q200" },
+      { t:"too bad for us", l:"3:57", url:"https://youtu.be/FQmgNCStzQM?si=NJZ8prXsJvjdDuF3" },
+      { t:"dance all night", l:"3:35", url:"https://youtu.be/h7HP9aiIFfc?si=-49ECyASh7SU9QU9" }
     ] },
   { id:"static-hymn", title:"Static Hymn", artist:"아티스트 D", year:2024, genre:"Experimental",
     cover:"", colors:["#222222","#bbbbbb"],
