@@ -101,7 +101,7 @@ const albums = [
     ] }
   ,
 { id:"chandelier", title:"シャンデリア", artist:"back number", year:2015, genre:"J-Pop, Rock",
-    cover:"", colors:["#2a2118","#d8b56a"],
+    cover:"chandelier.webp", colors:["#2a2118","#d8b56a"],
     desc:"シャンデリア(샹들리에)는 2015년 12월 발매된 back number의 다섯 번째 정규 앨범이다.\n드라마 '5→9 ~나를 사랑한 스님~' 주제가 'クリスマスソング', 'ヒロイン', 'SISTER', '手紙' 등 그해 히트곡을 모두 담았고, 밴드 최초로 빌보드 재팬 앨범 판매 차트 1위에 올랐다.\n짝사랑과 이별의 감정을 담담하게 그려내는 back number 특유의 가사가 가장 빛나는 앨범.",
     tracks:[
       { t:"SISTER",          l:"4:07", url:"https://www.youtube.com/watch?v=WOHXFNzfehs" },
@@ -126,7 +126,7 @@ const albums = [
       { t:"Slow Tide",  l:"4:02", url:"" }
     ] },
  { id:"apartment", title:"APARTMENT", artist:"카더가든", year:2017, genre:"Indie, R&B, Alternative",
-    cover:"", colors:["#3b4a3f","#c9b79c"],
+    cover:"apartment.webp", colors:["#3b4a3f","#c9b79c"],
     desc:"APARTMENT는 2017년 12월 발매된 카더가든의 정규 1집이다.\n혁오의 오혁이 참여한 '섬으로 가요', 선우정아와 함께한 'Lost 2', O3ohn이 참여한 'Beyond' 등 11곡이 수록되어 있다.\n낯선 곳에서 하루를 마무리하며 그리운 사람을 떠올리는 'Home Sweet Home'처럼, 쓸쓸하지만 따뜻한 감성과 카더가든 특유의 짙은 보컬이 돋보인다.",
     tracks:[
       { t:"섬으로 가요 (feat. 오혁)",    l:"3:16", url:"https://www.youtube.com/watch?v=m7uyly7ydFo" },
