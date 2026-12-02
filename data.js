@@ -85,12 +85,19 @@ const albums = [
       { t:"too bad for us", l:"3:57", url:"https://youtu.be/FQmgNCStzQM?si=NJZ8prXsJvjdDuF3" },
       { t:"dance all night", l:"3:35", url:"https://youtu.be/h7HP9aiIFfc?si=-49ECyASh7SU9QU9" }
     ] },
-  { id:"static-hymn", title:"Static Hymn", artist:"아티스트 D", year:2024, genre:"Experimental",
-    cover:"", colors:["#222222","#bbbbbb"],
-    desc:"음반 설명글을 입력하세요",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
+ { id:"hanroro", title:"HANRORO Best Tracks", artist:"한로로", year:2025, genre:"Indie Rock, Alternative",
+    cover:"image/hanroro.webp", colors:["#1f3a52","#7fa6c9"],
+    desc:"청춘의 불안과 위로를 노래하는 싱어송라이터 한로로의 대표곡 모음.\n담담하면서도 단단한 보컬과 서정적인 밴드 사운드가 어우러져 깊은 울림을 전한다.",
     tracks:[
-      { t:"Static Hymn", l:"7:01", main:true, url:"" },
-      { t:"Low Choir",   l:"4:33", url:"" }
+      { t:"0+0",               l:"3:12", main:true, url:"https://www.youtube.com/watch?v=_Ngk-DCHfD0" },
+      { t:"사랑하게 될 거야",  l:"2:45", url:"https://www.youtube.com/watch?v=h0KIWaUEIgQ" },
+      { t:"입춘",              l:"4:08", url:"https://www.youtube.com/watch?v=pNi9PjmbUrI" },
+      { t:"잔혹한 천사의 테제", l:"3:13", url:"https://www.youtube.com/watch?v=MFo78DzVtr8" },
+      { t:"화해",              l:"3:41", url:"https://www.youtube.com/watch?v=Spm59x7Umbg" },
+      { t:"생존법",            l:"3:37", url:"https://www.youtube.com/watch?v=puw1hdSnSX0" },
+      { t:"시간을 달리네",     l:"3:56", url:"https://www.youtube.com/watch?v=tKERw3_ked0" },
+      { t:"자처",              l:"4:32", url:"https://www.youtube.com/watch?v=JyoltvsJ9Fw" },
+      { t:"정류장",            l:"4:12", url:"https://www.youtube.com/watch?v=4SrrieLwsOI" }
     ] }
   ,
   { id:"midnight-letter", title:"Midnight Letter", artist:"아티스트 E", year:2024, genre:"Jazz",
