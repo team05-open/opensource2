@@ -117,7 +117,7 @@ const albums = [
       { t:"アップルパイ",      l:"2:40", url:"https://www.youtube.com/watch?v=JTH5SNpxRJs" },
       { t:"手紙",             l:"4:30", url:"https://www.youtube.com/watch?v=woRV5VxJDkU" }
     ] },
-  { id:"blue-hour", title:"Blue Hour", artist:"아티스트 F", year:2023, genre:"R&B",
+  { id:"ibarelyknowher", title:"I Barely Know Her", artist:"sombr", year:2025, genre:"Pop, Indie Rock",
     cover:"", colors:["#0b2a4a","#4aa3c9"],
     desc:"음반 설명글을 입력하세요",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
     tracks:[
