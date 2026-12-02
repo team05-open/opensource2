@@ -100,13 +100,22 @@ const albums = [
       { t:"정류장",            l:"4:12", url:"https://www.youtube.com/watch?v=4SrrieLwsOI" }
     ] }
   ,
-  { id:"midnight-letter", title:"Midnight Letter", artist:"아티스트 E", year:2024, genre:"Jazz",
-    cover:"", colors:["#2b1a12","#c98b4a"],
-    desc:"음반 설명글을 입력하세요",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
+{ id:"chandelier", title:"シャンデリア", artist:"back number", year:2015, genre:"J-Pop, Rock",
+    cover:"", colors:["#2a2118","#d8b56a"],
+    desc:"シャンデリア(샹들리에)는 2015년 12월 발매된 back number의 다섯 번째 정규 앨범이다.\n드라마 '5→9 ~나를 사랑한 스님~' 주제가 'クリスマスソング', 'ヒロイン', 'SISTER', '手紙' 등 그해 히트곡을 모두 담았고, 밴드 최초로 빌보드 재팬 앨범 판매 차트 1위에 올랐다.\n짝사랑과 이별의 감정을 담담하게 그려내는 back number 특유의 가사가 가장 빛나는 앨범.",
     tracks:[
-      { t:"Midnight Letter", l:"4:20", main:true, url:"" },
-      { t:"Smoke & Piano",   l:"5:05", url:"" },
-      { t:"Closing Time",    l:"3:48", url:"" }
+      { t:"SISTER",          l:"4:07", url:"https://www.youtube.com/watch?v=WOHXFNzfehs" },
+      { t:"サイレン",         l:"3:19", url:"https://www.youtube.com/watch?v=V_CTnqX37yw" },
+      { t:"ヒロイン",         l:"4:29", url:"https://www.youtube.com/watch?v=VPZK72W4Xxw" },
+      { t:"僕は君の事が好きだけど君は僕を別に好きじゃないみたい", l:"4:47", url:"https://www.youtube.com/watch?v=2XdZIWXu9kM" },
+      { t:"泡と羊",           l:"4:17", url:"https://www.youtube.com/watch?v=O3wu44M9d_o" },
+      { t:"ミラーボールとシンデレラ", l:"3:01", url:"https://www.youtube.com/watch?v=wJKyoBQ_vY4" },
+      { t:"クリスマスソング",  l:"5:39", main:true, url:"https://www.youtube.com/watch?v=7zBeQezaz4U" },
+      { t:"助演女優症2",       l:"2:35", url:"https://www.youtube.com/watch?v=NTsvdtwu29M" },
+      { t:"東京の夕焼け",      l:"3:44", url:"https://www.youtube.com/watch?v=DzpTqNbrXLc" },
+      { t:"Liar",             l:"3:35", url:"https://www.youtube.com/watch?v=pD-SWTxd6Co" },
+      { t:"アップルパイ",      l:"2:40", url:"https://www.youtube.com/watch?v=JTH5SNpxRJs" },
+      { t:"手紙",             l:"4:30", url:"https://www.youtube.com/watch?v=woRV5VxJDkU" }
     ] },
   { id:"blue-hour", title:"Blue Hour", artist:"아티스트 F", year:2023, genre:"R&B",
     cover:"", colors:["#0b2a4a","#4aa3c9"],
@@ -116,13 +125,21 @@ const albums = [
       { t:"Afterglow",  l:"3:12", url:"" },
       { t:"Slow Tide",  l:"4:02", url:"" }
     ] },
-  { id:"quiet-room", title:"Quiet Room", artist:"아티스트 G", year:2021, genre:"Classical",
-    cover:"", colors:["#3a3a3a","#e8e2d4"],
-    desc:"음반 설명글을 입력하세요",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
+ { id:"apartment", title:"APARTMENT", artist:"카더가든", year:2017, genre:"Indie, R&B, Alternative",
+    cover:"", colors:["#3b4a3f","#c9b79c"],
+    desc:"APARTMENT는 2017년 12월 발매된 카더가든의 정규 1집이다.\n혁오의 오혁이 참여한 '섬으로 가요', 선우정아와 함께한 'Lost 2', O3ohn이 참여한 'Beyond' 등 11곡이 수록되어 있다.\n낯선 곳에서 하루를 마무리하며 그리운 사람을 떠올리는 'Home Sweet Home'처럼, 쓸쓸하지만 따뜻한 감성과 카더가든 특유의 짙은 보컬이 돋보인다.",
     tracks:[
-      { t:"Quiet Room",   l:"6:40", main:true, url:"" },
-      { t:"Window Light", l:"5:15", url:"" },
-      { t:"Evening Study",l:"4:55", url:"" }
+      { t:"섬으로 가요 (feat. 오혁)",    l:"3:16", url:"https://www.youtube.com/watch?v=m7uyly7ydFo" },
+      { t:"그저 그런 날",                l:"2:47", url:"https://www.youtube.com/watch?v=nXCKure-wzA" },
+      { t:"Lost 2 (feat. 선우정아)",     l:"4:06", url:"https://www.youtube.com/watch?v=vt8hgbEOtVM" },
+      { t:"Home Sweet Home",            l:"3:26", main:true, url:"https://www.youtube.com/watch?v=MV9kclfajk8" },
+      { t:"444",                        l:"2:03", url:"https://www.youtube.com/watch?v=fAeVFgsLMGo" },
+      { t:"젊은 꿈",                     l:"3:47", url:"https://www.youtube.com/watch?v=b1MLGqAmzMg" },
+      { t:"Beyond (feat. O3ohn)",       l:"3:49", url:"https://www.youtube.com/watch?v=M3ytEz_oCa0" },
+      { t:"갈게",                        l:"3:05", url:"https://www.youtube.com/watch?v=YCt6BKUVOJk" },
+      { t:"Blue Blue",                  l:"3:15", url:"https://www.youtube.com/watch?v=k5HghoaG8MA" },
+      { t:"Mother",                     l:"3:27", url:"https://www.youtube.com/watch?v=fPyBy5KIfMo" },
+      { t:"Together",                   l:"3:57", url:"https://www.youtube.com/watch?v=VO2oUX9XAmo" }
     ] }
 ];
 
