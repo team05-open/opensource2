@@ -118,12 +118,19 @@ const albums = [
       { t:"手紙",             l:"4:30", url:"https://www.youtube.com/watch?v=woRV5VxJDkU" }
     ] },
   { id:"ibarelyknowher", title:"I Barely Know Her", artist:"sombr", year:2025, genre:"Pop, Indie Rock",
-    cover:"", colors:["#0b2a4a","#4aa3c9"],
-    desc:"음반 설명글을 입력하세요",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
+    cover:"image/sombr.webp", colors:["#0b2a4a","#4aa3c9"],
+    desc:"2025년 8월 발매된 싱어송라이터 sombr (솜버)의 첫번째 정규 앨범으로, 깊은 관계를 맺었던 상대를 문득 낯설게 느끼는 순간의 공허함과 회한을 담은 작품이다.\n프로듀서 토니 버그 (Tony Berg)와의 협업 아래 1980년대 뉴 웨이브 감성을 현대적인 인디 록과 얼터너티브 팝으로 세련되게 풀어냈다.\n글로벌 차트를 강타한 'back to friends'와 'undressed'를 비롯해 '12 to 12', 'we never dated'까지 sombr 특유의 호소력 짙은 보컬과 서정적인 멜로디가 돋보인다.",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
     tracks:[
-      { t:"Blue Hour",  l:"3:30", main:true, url:"" },
-      { t:"Afterglow",  l:"3:12", url:"" },
-      { t:"Slow Tide",  l:"4:02", url:"" }
+      { t:"crushing",                       l:"3:28", url:"https://www.youtube.com/watch?v=UcWlFipBZR8&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=1" },
+      { t:"12 to 12",                       l:"4:02", url:"https://www.youtube.com/watch?v=cZgUiR31m-Y&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=2" },
+      { t:"i wish i knew how to quit you",  l:"3:52", url:"https://www.youtube.com/watch?v=9OcazSP6Hco&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=3" },
+      { t:"back to friends",                l:"3:22", main:true, url:"https://www.youtube.com/watch?v=c8zq4kAn_O0&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=4" },
+      { t:"canal street",                   l:"5:02", url:"https://www.youtube.com/watch?v=tWbUo9IHYqA&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=5" },
+      { t:"dime",                           l:"3:45", url:"https://www.youtube.com/watch?v=kCKEGleSiQQ&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=6" },
+      { t:"undressed",                      l:"3:17", url:"https://www.youtube.com/watch?v=z0wT6CrEGYg&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=7" },
+      { t:"come closer",                    l:"3:14",  url:"https://www.youtube.com/watch?v=YCrjzoA3n6Q&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=8" },
+      { t:"we never dated",                 l:"3:20", url:"https://www.youtube.com/watch?v=2ZQka-QMzxk&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=9" },
+      { t:"under the mat",                  l:"4:44", url:"https://www.youtube.com/watch?v=cTHsxngErx0&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=10" }
     ] },
  { id:"apartment", title:"APARTMENT", artist:"카더가든", year:2017, genre:"Indie, R&B, Alternative",
     cover:"image/apartment.webp", colors:["#3b4a3f","#c9b79c"],
