@@ -107,7 +107,8 @@ function renderGrid(){
 }
 
 /* --- 앨범 상세 --- */
-let cur = null, list = [], idx = 0;
+let cur = null, list = [];          // 지금 화면에 보이는 앨범 / 그 곡 목록
+let pa = null, pl = [], idx = -1;   // 지금 "재생 중인" 앨범 / 그 곡 목록 / 몇 번째 곡 (다른 앨범 화면으로 가도 유지)
 function renderDetail(a){
   cur = a;
   $("#heroBg").style.backgroundImage = bgOf(a);
@@ -123,7 +124,42 @@ function renderDetail(a){
     li.onclick = () => openPlayer(+li.dataset.i);
     li.onkeydown = e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openPlayer(+li.dataset.i); } };
   });
-  document.title = `${a.title} - ${site.title}`;
+    document.title = `${a.title} - ${site.title}`;
+  markNow();                                        // ← 추가
+}
+// ↓ 여기부터 새로 추가
+// 곡 목록에서 지금 재생 중인 곡에 표시
+function markNow(){
+  $("#trackList").querySelectorAll("li").forEach(li =>
+    li.classList.toggle("now", pa === cur && idx >= 0 && +li.dataset.i === idx));
+}
+
+/* --- 셔플: 재생 중인 앨범 안에서만 섞음 --- */
+let shuffle = false, order = [];    // order = 섞인 재생 순서 (곡 번호 배열)
+try{ shuffle = localStorage.getItem("shuffle") === "1"; }catch(e){}   // 새로고침해도 셔플 상태 기억
+function makeOrder(first){          // Fisher–Yates 섞기. first 를 주면 그 곡을 맨 앞에
+  const o = pl.map((_, i) => i);
+  for(let i = o.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+  if(first != null && first >= 0){ o.splice(o.indexOf(first), 1); o.unshift(first); }
+  return o;
+}
+function setShuffle(on){
+  shuffle = on;
+  try{ localStorage.setItem("shuffle", on ? "1" : "0"); }catch(e){}
+  if(on && pl.length) order = makeOrder(idx);       // 켜는 순간: 지금 곡을 맨 앞에 두고 나머지를 섞음
+  ["#pShuf", "#mShuf"].forEach(s => { $(s).classList.toggle("on", on); $(s).setAttribute("aria-pressed", on); });
+}
+// d = +1 다음 곡 / -1 이전 곡
+function step(d){
+  if(!pl.length) return;
+  if(!shuffle) return playTrack(idx + d);           // 셔플 꺼짐: 순서대로
+  let p = order.indexOf(idx) + d;
+  if(p >= order.length){                            // 한 바퀴 다 돌면 다시 섞기 (방금 곡이 바로 또 나오지 않게)
+    order = makeOrder(null);
+    if(order.length > 1 && order[0] === idx) [order[0], order[1]] = [order[1], order[0]];
+    p = 0;
+  } else if(p < 0) p = order.length - 1;
+  playTrack(order[p]);
 }
 
 /* --- 재생 화면 (유튜브 영상은 숨기고 소리 + 진행바만 사용) --- */
@@ -144,10 +180,11 @@ function loadVideo(id){
       onStateChange: e => {
         const playing = e.data === 1;
         $("#player").classList.toggle("playing", playing);   // 재생 중일 때만 원반이 돌아감
+        $("#mini").classList.toggle("playing", playing);
         if(playing) showMsg("");
-        $("#pToggle").textContent = playing ? "❚❚" : "▶";
+        $("#pToggle").textContent = $("#mToggle").textContent = playing ? "❚❚" : "▶";
         if(playing) startTick(); else if(e.data !== 3) stopTick();
-        if(e.data === 0 && list.length > 1) openPlayer(idx + 1);   // 끝나면 다음 곡
+        if(e.data === 0 && pl.length > 1) step(1);   // 끝나면 다음 곡 (셔플이면 섞인 순서대로)
       },
       onError: e => {
         const c = e.data;
@@ -168,22 +205,37 @@ function tick(){
   $("#pCur").textContent = fmt(c); $("#pDur").textContent = fmt(d);
   setBar(d ? c/d*1000 : 0);
 }
-function setBar(v){ $("#pBar").value = v; $("#pBar").style.setProperty("--p", (v/10) + "%"); }
+function setBar(v){
+  $("#pBar").value = v; $("#pBar").style.setProperty("--p", (v/10) + "%");
+  $("#mFill").style.width = (v/10) + "%";          // 미니 플레이어 진행바도 같이
+}
 
+// 앨범 화면에서 곡을 눌렀을 때: 이 앨범을 "재생 중인 앨범"으로 정하고 재생 화면을 띄움
 function openPlayer(i){
-  idx = (i + list.length) % list.length;
-  const t = list[idx], id = ytId(t.url);
-  $("#pBg").style.backgroundImage = trackBg(t, cur);     // 뒷배경: 흐릿하게
-  $("#pCover").style.backgroundImage = trackBg(t, cur);  // 가운데: 선명하게
+  pa = cur; pl = list;
+  if(shuffle) order = makeOrder(i);                 // 새 앨범이면 이 앨범 곡들로 새로 섞기
+  playTrack(i);
+  showPlayer();
+}
+// 곡 바꾸기 (재생 화면이 열려 있든, 미니 플레이어 상태든 상관없이)
+function playTrack(i){
+  idx = (i + pl.length) % pl.length;
+  const t = pl[idx], a = pa, id = ytId(t.url);
+  $("#pBg").style.backgroundImage = trackBg(t, a);     // 뒷배경: 흐릿하게
+  $("#pCover").style.backgroundImage = trackBg(t, a);  // 가운데: 선명하게
   $("#pTitle").textContent = t.t;
-  $("#pArtist").textContent = artistOf(t, cur);
-  $("#pSpBtn").href = spSearch(`${t.t} ${artistOf(t, cur)}`, "tracks");       // 이 곡: Spotify 곡 검색
+  $("#pArtist").textContent = artistOf(t, a);
+  $("#pSpBtn").href = spSearch(`${t.t} ${artistOf(t, a)}`, "tracks");       // 이 곡: Spotify 곡 검색
   setBar(0); $("#pCur").textContent = "0:00"; $("#pDur").textContent = t.l || "0:00";
-  $("#pToggle").textContent = "▶";
-  $("#player").classList.remove("playing");
-  $("#pDiscLabel").style.backgroundImage = trackBg(t, cur);   // 원반 가운데 라벨
-  $("#player").classList.add("open");
-  document.body.classList.add("lock");
+  $("#pToggle").textContent = $("#mToggle").textContent = "▶";
+  $("#player").classList.remove("playing"); $("#mini").classList.remove("playing");
+  $("#pDiscLabel").style.backgroundImage = trackBg(t, a);   // 원반 가운데 라벨
+  // 미니 플레이어 내용
+  $("#mini").classList.remove("empty");
+  $("#mCover").style.backgroundImage = trackBg(t, a);
+  $("#mTitle").textContent = t.t;
+  $("#mArtist").textContent = artistOf(t, a);
+  markNow();
   if(id){
     showMsg(""); loadVideo(id);
     clearTimeout(hintTimer);                             // 3초 안에 재생이 안 시작되면 ▶ 누르라고 안내
@@ -192,28 +244,66 @@ function openPlayer(i){
         showMsg("재생이 시작되지 않았어요. ▶ 버튼을 눌러 주세요.");
     }, 3000);
   }
-  else { showMsg("이 곡은 아직 유튜브 링크가 없어요. data.js에서 url을 추가해 주세요."); if(yt) yt.stopVideo(); }
+  else { showMsg("이 곡은 아직 유튜브 링크가 없어요. data.js에서 url을 추가해 주세요."); if(yt && yt.stopVideo) yt.stopVideo(); }
 }
-function closePlayer(){
+// 큰 재생 화면 열기 (미니 플레이어는 그 아래에 그대로 있음)
+function showPlayer(){
+  $("#player").classList.add("open");
+  document.body.classList.add("lock");
+}
+// 큰 재생 화면 닫기 → 음악은 계속, 아래에 미니 플레이어
+function minimizePlayer(){
+  if(!$("#player").classList.contains("open")) return;
+  $("#player").classList.remove("open");
+  if(!$("#recView").classList.contains("open")) document.body.classList.remove("lock");
+}
+// 완전히 끄기 (미니 플레이어의 ✕)
+function stopPlayer(){
   $("#player").classList.remove("open", "playing");
-  document.body.classList.remove("lock");
-  stopTick();
+  if(!$("#recView").classList.contains("open")) document.body.classList.remove("lock");
+  setEmpty();
+  stopTick(); clearTimeout(hintTimer);
   if(yt && yt.stopVideo) yt.stopVideo();
+  pa = null; pl = []; idx = -1; order = [];
+  markNow();
 }
-$("#pSpBtn").addEventListener("click", () => { if(yt && yt.pauseVideo) yt.pauseVideo(); });   // Spotify로 넘어가면 유튜브 소리는 멈춤
-$("#pClose").onclick = closePlayer;
-$("#pLogo").onclick = closePlayer;
-$("#pPrev").onclick = () => openPlayer(idx - 1);
-$("#pNext").onclick = () => openPlayer(idx + 1);
-$("#pToggle").onclick = () => {
+// 미니 플레이어를 "곡 없음" 상태로 (처음 접속했을 때 / ✕로 끈 뒤)
+function setEmpty(){
+  $("#mini").classList.add("empty");
+  $("#mini").classList.remove("playing");
+  $("#mCover").style.backgroundImage = "";
+  $("#mTitle").textContent = "선택된 곡이 없어요";
+  $("#mArtist").textContent = "▶를 누르면 추천 곡을 틀어요";
+  $("#mToggle").textContent = "▶";
+  setBar(0);
+}
+function togglePlay(){
   if(!yt || !yt.getPlayerState) return;
   yt.getPlayerState() === 1 ? yt.pauseVideo() : yt.playVideo();
+}
+$("#pSpBtn").addEventListener("click", () => { if(yt && yt.pauseVideo) yt.pauseVideo(); });   // Spotify로 넘어가면 유튜브 소리는 멈춤
+$("#pClose").onclick = minimizePlayer;
+$("#pLogo").onclick = () => {                       // 로고: 재생 화면을 줄이고 재생 중인 앨범 화면으로
+  minimizePlayer();
+  if(pa && hashId() !== pa.id) location.hash = pa.id;
 };
+$("#pPrev").onclick = () => step(-1);
+$("#pNext").onclick = () => step(1);
+$("#pToggle").onclick = togglePlay;
+$("#pShuf").onclick = () => setShuffle(!shuffle);
+// 미니 플레이어 버튼
+$("#mOpen").onclick = () => { if(idx >= 0) showPlayer(); };          // 곡이 있을 때만 재생 화면 열기
+$("#mToggle").onclick = () => { if(idx < 0) playFeatured(); else togglePlay(); };   // 곡이 없으면 추천 곡 재생
+$("#mPrev").onclick = () => step(-1);
+$("#mNext").onclick = () => step(1);
+$("#mShuf").onclick = () => setShuffle(!shuffle);
+$("#mClose").onclick = stopPlayer;
 $("#pBar").addEventListener("input", e => { dragging = true; setBar(+e.target.value);
   if(yt && yt.getDuration){ const tt = yt.getDuration() * e.target.value / 1000; $("#pCur").textContent = fmt(tt); } });
 $("#pBar").addEventListener("change", e => { dragging = false;
   if(yt && yt.seekTo){ const tt = yt.getDuration() * e.target.value / 1000; yt.seekTo(tt, true); } });
-document.addEventListener("keydown", e => { if(e.key==="Escape") closePlayer(); });
+document.addEventListener("keydown", e => { if(e.key==="Escape") minimizePlayer(); });
+setShuffle(shuffle);   // 저장돼 있던 셔플 상태를 버튼에 표시
 
 
 /* --- 추천 곡: 사이트에 들어올 때마다 모든 앨범의 곡 중 하나를 랜덤으로 --- */
@@ -243,7 +333,7 @@ $("#featPlay").onclick = playFeatured;
 let wasDetail = false, routeTimer = null;
 const jump = y => window.scrollTo({ top: y, behavior: "instant" });
 function route(){
-  closePlayer(); closeRecord();
+    minimizePlayer(); closeRecord();   // 화면을 옮겨도 음악은 미니 플레이어로 계속
   clearTimeout(routeTimer);
   const a = albums.find(x => x.id === hashId());
   const detail = $("#detail"), home = $("#home");
