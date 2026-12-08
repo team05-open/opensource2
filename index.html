@@ -84,9 +84,11 @@
           <input type="range" id="pBar" min="0" max="1000" value="0" aria-label="재생 위치">
           <div class="p-time"><span id="pCur">0:00</span><span id="pDur">0:00</span></div>
           <div class="p-nav">
+            <button id="pShuf" class="side" aria-label="셔플" aria-pressed="false" title="셔플"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg></button>
             <button id="pPrev" aria-label="이전 곡">⏮</button>
             <button id="pToggle" class="main" aria-label="재생/일시정지">▶</button>
             <button id="pNext" aria-label="다음 곡">⏭</button>
+            <span class="side" aria-hidden="true"></span><!-- 셔플 버튼과 좌우 균형용 빈칸 -->
           </div>
         </div>
       </div>
@@ -105,6 +107,22 @@
         <p class="meta" id="rvMeta"></p>
         <p class="rec-desc" id="rvDesc"></p>
       </div>
+    </div>
+  </div>
+
+  <!-- 5) 미니 플레이어 (재생 화면을 닫아도 아래에 남아서 계속 재생) -->
+  <div id="mini" class="empty">
+    <div class="m-bar"><div class="m-bar-fill" id="mFill"></div></div>
+    <button class="m-open" id="mOpen" type="button" aria-label="재생 화면 열기">
+      <span class="m-cover" id="mCover"></span>
+      <span class="m-text"><strong id="mTitle">선택된 곡이 없어요</strong><small id="mArtist">▶를 누르면 추천 곡을 틀어요</small></span>
+    </button>
+    <div class="m-ctrl">
+      <button id="mShuf" class="m-shuf" aria-label="셔플" aria-pressed="false" title="셔플"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg></button>
+      <button id="mPrev" aria-label="이전 곡">⏮</button>
+      <button id="mToggle" class="m-main" aria-label="재생/일시정지">▶</button>
+      <button id="mNext" aria-label="다음 곡">⏭</button>
+      <button id="mClose" aria-label="재생 끄기">✕</button>
     </div>
   </div>
 

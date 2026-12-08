@@ -85,37 +85,68 @@ const albums = [
       { t:"too bad for us", l:"3:57", url:"https://youtu.be/FQmgNCStzQM?si=NJZ8prXsJvjdDuF3" },
       { t:"dance all night", l:"3:35", url:"https://youtu.be/h7HP9aiIFfc?si=-49ECyASh7SU9QU9" }
     ] },
-  { id:"static-hymn", title:"Static Hymn", artist:"아티스트 D", year:2024, genre:"Experimental",
-    cover:"", colors:["#222222","#bbbbbb"],
-    desc:"음반 설명글을 입력하세요",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
+ { id:"hanroro", title:"HANRORO Best Tracks", artist:"한로로", year:2025, genre:"Indie Rock, Alternative",
+    cover:"image/hanroro.webp", colors:["#1f3a52","#7fa6c9"],
+    desc:"청춘의 불안과 위로를 노래하는 싱어송라이터 한로로의 대표곡 모음.\n담담하면서도 단단한 보컬과 서정적인 밴드 사운드가 어우러져 깊은 울림을 전한다.",
     tracks:[
-      { t:"Static Hymn", l:"7:01", main:true, url:"" },
-      { t:"Low Choir",   l:"4:33", url:"" }
+      { t:"0+0",               l:"3:12", main:true, url:"https://www.youtube.com/watch?v=_Ngk-DCHfD0" },
+      { t:"사랑하게 될 거야",  l:"2:45", url:"https://www.youtube.com/watch?v=h0KIWaUEIgQ" },
+      { t:"입춘",              l:"4:08", url:"https://www.youtube.com/watch?v=pNi9PjmbUrI" },
+      { t:"잔혹한 천사의 테제", l:"3:13", url:"https://www.youtube.com/watch?v=MFo78DzVtr8" },
+      { t:"화해",              l:"3:41", url:"https://www.youtube.com/watch?v=Spm59x7Umbg" },
+      { t:"생존법",            l:"3:37", url:"https://www.youtube.com/watch?v=puw1hdSnSX0" },
+      { t:"시간을 달리네",     l:"3:56", url:"https://www.youtube.com/watch?v=tKERw3_ked0" },
+      { t:"자처",              l:"4:32", url:"https://www.youtube.com/watch?v=JyoltvsJ9Fw" },
+      { t:"정류장",            l:"4:12", url:"https://www.youtube.com/watch?v=4SrrieLwsOI" }
     ] }
   ,
-  { id:"midnight-letter", title:"Midnight Letter", artist:"아티스트 E", year:2024, genre:"Jazz",
-    cover:"", colors:["#2b1a12","#c98b4a"],
-    desc:"음반 설명글을 입력하세요",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
+{ id:"chandelier", title:"シャンデリア", artist:"back number", year:2015, genre:"J-Pop, Rock",
+    cover:"image/chandelier.webp", colors:["#2a2118","#d8b56a"],
+    desc:"シャンデリア(샹들리에)는 2015년 12월 발매된 back number의 다섯 번째 정규 앨범이다.\n드라마 '5→9 ~나를 사랑한 스님~' 주제가 'クリスマスソング', 'ヒロイン', 'SISTER', '手紙' 등 그해 히트곡을 모두 담았고, 밴드 최초로 빌보드 재팬 앨범 판매 차트 1위에 올랐다.\n짝사랑과 이별의 감정을 담담하게 그려내는 back number 특유의 가사가 가장 빛나는 앨범.",
     tracks:[
-      { t:"Midnight Letter", l:"4:20", main:true, url:"" },
-      { t:"Smoke & Piano",   l:"5:05", url:"" },
-      { t:"Closing Time",    l:"3:48", url:"" }
+      { t:"SISTER",          l:"4:07", url:"https://www.youtube.com/watch?v=WOHXFNzfehs" },
+      { t:"サイレン",         l:"3:19", url:"https://www.youtube.com/watch?v=V_CTnqX37yw" },
+      { t:"ヒロイン",         l:"4:29", url:"https://www.youtube.com/watch?v=VPZK72W4Xxw" },
+      { t:"僕は君の事が好きだけど君は僕を別に好きじゃないみたい", l:"4:47", url:"https://www.youtube.com/watch?v=2XdZIWXu9kM" },
+      { t:"泡と羊",           l:"4:17", url:"https://www.youtube.com/watch?v=O3wu44M9d_o" },
+      { t:"ミラーボールとシンデレラ", l:"3:01", url:"https://www.youtube.com/watch?v=wJKyoBQ_vY4" },
+      { t:"クリスマスソング",  l:"5:39", main:true, url:"https://www.youtube.com/watch?v=7zBeQezaz4U" },
+      { t:"助演女優症2",       l:"2:35", url:"https://www.youtube.com/watch?v=NTsvdtwu29M" },
+      { t:"東京の夕焼け",      l:"3:44", url:"https://www.youtube.com/watch?v=DzpTqNbrXLc" },
+      { t:"Liar",             l:"3:35", url:"https://www.youtube.com/watch?v=pD-SWTxd6Co" },
+      { t:"アップルパイ",      l:"2:40", url:"https://www.youtube.com/watch?v=JTH5SNpxRJs" },
+      { t:"手紙",             l:"4:30", url:"https://www.youtube.com/watch?v=woRV5VxJDkU" }
     ] },
-  { id:"blue-hour", title:"Blue Hour", artist:"아티스트 F", year:2023, genre:"R&B",
-    cover:"", colors:["#0b2a4a","#4aa3c9"],
-    desc:"음반 설명글을 입력하세요",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
+  { id:"ibarelyknowher", title:"I Barely Know Her", artist:"sombr", year:2025, genre:"Pop, Indie Rock",
+    cover:"image/sombr.webp", colors:["#0b2a4a","#4aa3c9"],
+    desc:"2025년 8월 발매된 싱어송라이터 sombr (솜버)의 첫번째 정규 앨범으로, 깊은 관계를 맺었던 상대를 문득 낯설게 느끼는 순간의 공허함과 회한을 담은 작품이다.\n프로듀서 토니 버그 (Tony Berg)와의 협업 아래 1980년대 뉴 웨이브 감성을 현대적인 인디 록과 얼터너티브 팝으로 세련되게 풀어냈다.\n글로벌 차트를 강타한 'back to friends'와 'undressed'를 비롯해 '12 to 12', 'we never dated'까지 sombr 특유의 호소력 짙은 보컬과 서정적인 멜로디가 돋보인다.",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
     tracks:[
-      { t:"Blue Hour",  l:"3:30", main:true, url:"" },
-      { t:"Afterglow",  l:"3:12", url:"" },
-      { t:"Slow Tide",  l:"4:02", url:"" }
+      { t:"crushing",                       l:"3:28", url:"https://www.youtube.com/watch?v=UcWlFipBZR8&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=1" },
+      { t:"12 to 12",                       l:"4:02", url:"https://www.youtube.com/watch?v=cZgUiR31m-Y&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=2" },
+      { t:"i wish i knew how to quit you",  l:"3:52", url:"https://www.youtube.com/watch?v=9OcazSP6Hco&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=3" },
+      { t:"back to friends",                l:"3:22", main:true, url:"https://www.youtube.com/watch?v=c8zq4kAn_O0&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=4" },
+      { t:"canal street",                   l:"5:02", url:"https://www.youtube.com/watch?v=tWbUo9IHYqA&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=5" },
+      { t:"dime",                           l:"3:45", url:"https://www.youtube.com/watch?v=kCKEGleSiQQ&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=6" },
+      { t:"undressed",                      l:"3:17", url:"https://www.youtube.com/watch?v=z0wT6CrEGYg&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=7" },
+      { t:"come closer",                    l:"3:14",  url:"https://www.youtube.com/watch?v=YCrjzoA3n6Q&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=8" },
+      { t:"we never dated",                 l:"3:20", url:"https://www.youtube.com/watch?v=2ZQka-QMzxk&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=9" },
+      { t:"under the mat",                  l:"4:44", url:"https://www.youtube.com/watch?v=cTHsxngErx0&list=PLS2CB7XSblwEBNOh6kii1MWDNh5X4UsFP&index=10" }
     ] },
-  { id:"quiet-room", title:"Quiet Room", artist:"아티스트 G", year:2021, genre:"Classical",
-    cover:"", colors:["#3a3a3a","#e8e2d4"],
-    desc:"음반 설명글을 입력하세요",   // ★ 여기에 음반 설명글 입력 (줄바꿈 = \n)
+ { id:"apartment", title:"APARTMENT", artist:"카더가든", year:2017, genre:"Indie, R&B, Alternative",
+    cover:"image/apartment.webp", colors:["#3b4a3f","#c9b79c"],
+    desc:"APARTMENT는 2017년 12월 발매된 카더가든의 정규 1집이다.\n혁오의 오혁이 참여한 '섬으로 가요', 선우정아와 함께한 'Lost 2', O3ohn이 참여한 'Beyond' 등 11곡이 수록되어 있다.\n낯선 곳에서 하루를 마무리하며 그리운 사람을 떠올리는 'Home Sweet Home'처럼, 쓸쓸하지만 따뜻한 감성과 카더가든 특유의 짙은 보컬이 돋보인다.",
     tracks:[
-      { t:"Quiet Room",   l:"6:40", main:true, url:"" },
-      { t:"Window Light", l:"5:15", url:"" },
-      { t:"Evening Study",l:"4:55", url:"" }
+      { t:"섬으로 가요 (feat. 오혁)",    l:"3:16", url:"https://www.youtube.com/watch?v=m7uyly7ydFo" },
+      { t:"그저 그런 날",                l:"2:47", url:"https://www.youtube.com/watch?v=nXCKure-wzA" },
+      { t:"Lost 2 (feat. 선우정아)",     l:"4:06", url:"https://www.youtube.com/watch?v=vt8hgbEOtVM" },
+      { t:"Home Sweet Home",            l:"3:26", main:true, url:"https://www.youtube.com/watch?v=MV9kclfajk8" },
+      { t:"444",                        l:"2:03", url:"https://www.youtube.com/watch?v=fAeVFgsLMGo" },
+      { t:"젊은 꿈",                     l:"3:47", url:"https://www.youtube.com/watch?v=b1MLGqAmzMg" },
+      { t:"Beyond (feat. O3ohn)",       l:"3:49", url:"https://www.youtube.com/watch?v=M3ytEz_oCa0" },
+      { t:"갈게",                        l:"3:05", url:"https://www.youtube.com/watch?v=YCt6BKUVOJk" },
+      { t:"Blue Blue",                  l:"3:15", url:"https://www.youtube.com/watch?v=k5HghoaG8MA" },
+      { t:"Mother",                     l:"3:27", url:"https://www.youtube.com/watch?v=fPyBy5KIfMo" },
+      { t:"Together",                   l:"3:57", url:"https://www.youtube.com/watch?v=VO2oUX9XAmo" }
     ] }
 ];
 
@@ -123,9 +154,11 @@ const albums = [
    name: 이름 / role: 맡은 일 / img: 사진 경로 (비우면 이름 첫 글자가 들어간 원)
    한 명 추가하려면 { ... } 한 줄을 복사해서 붙여넣으면됨. */
 const team = [
+ docs/issue-5
+  { name:"신현빈", role:"웹 디자인, Js CSS 코드, 음원 및 앨범 추가", img:"" },
+  { name:"김성민", role:"js, css 디자인", img:"" },
   { name:"이여진", role:"Js 코드, 음원 및 앨범 추가, README 작성", img:"image/yj_profile.jpg" },
-  { name:"이름 2", role:"맡은 일을 추가하시오", img:"" },
-  { name:"이름 3", role:"맡은 일을 추가하시오", img:"" },
-  { name:"이름 4", role:"맡은 일을 추가하시오", img:"" },
-  { name:"이름 5", role:"맡은 일을 추가하시오", img:"" }
+  { name:"강태원", role:"맡은 일을 추가하시오", img:"" },
+  { name:"홍현근", role:"맡은 일을 추가하시오", img:"" }
+ main
 ];
