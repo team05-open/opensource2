@@ -123,7 +123,7 @@ const albums = [
    name: 이름 / role: 맡은 일 / img: 사진 경로 (비우면 이름 첫 글자가 들어간 원)
    한 명 추가하려면 { ... } 한 줄을 복사해서 붙여넣으면됨. */
 const team = [
-  { name:"이름 1", role:"맡은 일을 추가하시오", img:"" },
+  { name:"이여진", role:"Js 코드, 음원 및 앨범 추가, README 작성", img:"image/yj_profile.jpg" },
   { name:"이름 2", role:"맡은 일을 추가하시오", img:"" },
   { name:"이름 3", role:"맡은 일을 추가하시오", img:"" },
   { name:"이름 4", role:"맡은 일을 추가하시오", img:"" },
