@@ -155,7 +155,7 @@ const albums = [
    한 명 추가하려면 { ... } 한 줄을 복사해서 붙여넣으면됨. */
 const team = [
   { name:"신현빈", role:"웹 디자인, Js CSS 코드, 음원 및 앨범 추가", img:"" },
-  { name:"김성민", role:"js, css 디자인", img:"" },
+  { name:"김성민", role:"js, css 디자인, 앨범 추가", img:"" },
   { name:"이여진", role:"Js 코드, 음원 및 앨범 추가, README 작성", img:"image/yj_profile.jpg" },
   { name:"강태원", role:"플레이어 기능 개발, 앨범 추가", img:"" },
   { name:"홍현근", role:"디자인 구상, 앨범 추가", img:"" }
